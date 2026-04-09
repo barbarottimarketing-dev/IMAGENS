@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agents Dashboard — IMAGENS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Plugin Agents <span class="badge">IMAGENS</span></h1>
+      <p class="subtitle">Acompanhe seus agentes de IA trabalhando em tempo real</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- Painel de configuração -->
+    <section class="config-panel">
+      <h2>Configurar Tarefas</h2>
+      <div class="tasks-input" id="tasksInput">
+        <div class="task-row">
+          <input type="text" class="task-name" placeholder="Nome do agente (ex: Agente SEO)" value="Agente de Análise" />
+          <input type="text" class="task-desc" placeholder="Tarefa (ex: Analise e gere tags para esta imagem)" value="Analise a imagem, gere uma descrição de marketing e sugira hashtags para Instagram" />
+          <input type="text" class="task-image" placeholder="URL da imagem (opcional)" value="https://example.com/produto.jpg" />
+          <button class="btn-remove" onclick="removeTask(this)" title="Remover">✕</button>
+        </div>
+        <div class="task-row">
+          <input type="text" class="task-name" placeholder="Nome do agente" value="Agente de Caption" />
+          <input type="text" class="task-desc" placeholder="Tarefa" value="Crie uma legenda engajante para LinkedIn focada em profissionalismo e qualidade" />
+          <input type="text" class="task-image" placeholder="URL da imagem (opcional)" value="https://example.com/produto.jpg" />
+          <button class="btn-remove" onclick="removeTask(this)" title="Remover">✕</button>
+        </div>
+      </div>
+      <div class="config-actions">
+        <button class="btn-add" onclick="addTask()">+ Adicionar Agente</button>
+        <button class="btn-start" id="btnStart" onclick="startAgents()">▶ Iniciar Agentes</button>
+      </div>
+    </section>
+
+    <!-- Grid de cards dos agentes -->
+    <section class="agents-section">
+      <h2>Agentes em Execução <span id="agentCount" class="count-badge">0</span></h2>
+      <div class="agents-grid" id="agentsGrid">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">🤖</div>
+          <p>Configure as tarefas acima e clique em <strong>Iniciar Agentes</strong></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
