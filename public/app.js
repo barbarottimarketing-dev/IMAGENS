@@ -1,6 +1,8 @@
 // Estado global dos agentes
 const agentStates = {};
 
+document.addEventListener('DOMContentLoaded', () => Anim.panelIntro());
+
 function addTask() {
   const row = document.createElement('div');
   row.className = 'task-row';
@@ -33,6 +35,7 @@ async function startAgents() {
 
   // Limpa grid e desabilita botão
   const btn = document.getElementById('btnStart');
+  Anim.buttonPress(btn);
   btn.disabled = true;
   btn.textContent = '⏳ Iniciando...';
 
@@ -51,12 +54,13 @@ async function startAgents() {
     const { agents } = await res.json();
 
     // Atualiza contador
-    document.getElementById('agentCount').textContent = agents.length;
+    Anim.countTo(document.getElementById('agentCount'), agents.length);
 
-    // Cria card e conecta SSE para cada agente
-    agents.forEach(({ id, name, task }) => {
+    // Cria card e conecta SSE para cada agente, com entrada em stagger
+    agents.forEach(({ id, name, task }, i) => {
       createAgentCard(grid, id, name, task);
       connectAgentStream(id);
+      setTimeout(() => Anim.cardEnter(document.getElementById(`card-${id}`)), i * 80);
     });
 
     btn.textContent = '▶ Iniciar Agentes';
@@ -156,6 +160,7 @@ function handleAgentEvent(agentId, event, es) {
       }
       setCardStatus(agentId, 'done');
       appendEvent(agentId, 'done', {});
+      Anim.doneCelebrate(document.getElementById(`card-${agentId}`));
       es.close();
       break;
     }
@@ -173,7 +178,9 @@ function setCardStatus(agentId, status) {
   const card = document.getElementById(`card-${agentId}`);
   if (!card) return;
 
+  const changed = !card.classList.contains(`status-${status}`);
   card.className = `agent-card status-${status}`;
+  if (changed) Anim.statusPulse(card, status);
 
   const labels = {
     idle: 'Aguardando',
@@ -219,6 +226,7 @@ function appendEvent(agentId, type, event) {
 
   if (el) {
     body.appendChild(el);
+    Anim.eventEnter(el);
     scrollBody(agentId);
   }
 }
